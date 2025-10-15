@@ -1,44 +1,79 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>PixelVault – Your Personal Photo Gallery</title>
+  <title>PCCOE_EVENTS_PAGE - Your Event Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>🌌 PixelVault – Capture. Upload. Relive.</h1>
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <!-- <img src="https://imgur.com/W2S1PqY.png" alt="ClubConnect Logo"> -->
+        <span>PCCOE_EVENTS_PAGE </span>
+      </div>
+      <nav id="mainNav" style="display:none;">
+        <button class="nav-button active" id="viewAllEventsBtn">All Events</button>
+        <button class="nav-button" id="myHostedEventsBtn">My Events</button>
+        <button class="nav-button logout-btn" onclick="logout()">Logout</button>
+      </nav>
+    </div>
+  </header>
 
-  <div id="authSection">
-    <h2>✨ Create an Account</h2>
-    <form id="registerForm">
-      <input type="email" placeholder="Enter your email" name="email" required><br>
-      <input type="password" placeholder="Create a password" name="password" required><br>
-      <button type="submit">Sign Up</button>
-    </form>
+  <main class="container">
 
-    <h2>🔐 Already have an account?</h2>
-    <form id="loginForm">
-      <input type="email" placeholder="Enter your email" name="email" required><br>
-      <input type="password" placeholder="Enter your password" name="password" required><br>
-      <button type="submit">Login</button>
-    </form>
-  </div>
+    <section id="authSection" class="card auth-card">
+      <div class="auth-forms">
+        <div class="form-wrapper">
+          <h2>Create Account</h2>
+          <form id="registerForm">
+            <input type="email" placeholder="Email" name="email" required>
+            <input type="password" placeholder="Password" name="password" required>
+            <button type="submit" class="primary-btn">Sign Up</button>
+          </form>
+        </div>
 
-  <div id="gallerySection" style="display:none;">
-    <h2>📸 Welcome back! Let’s add your favorite moments.</h2>
+        <div class="form-wrapper">
+          <h2>Login</h2>
+          <form id="loginForm">
+            <input type="email" placeholder="Email" name="email" required>
+            <input type="password" placeholder="Password" name="password" required>
+            <button type="submit" class="primary-btn">Login</button>
+          </form>
+        </div>
+      </div>
+    </section>
 
-    <form id="uploadForm" enctype="multipart/form-data">
-      <input type="text" name="title" placeholder="Enter a photo title" required><br>
-      <textarea name="description" placeholder="Write a short description about your photo..." required></textarea><br>
-      <input type="file" name="photo" required><br>
-      <button type="submit">Upload to Gallery</button>
-    </form>
+    <section id="eventManagementSection" style="display:none;">
 
-    <h2>🖼️ Your Uploaded Photos</h2>
-    <div id="gallery"></div>
+        <div class="create-event-card card">
+            <h2>Host a New Event</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <input type="text" name="title" placeholder="Event Title" required>
+                <input type="text" name="clubName" placeholder="Club Name" required>
+                <input type="date" name="eventDate" required>
+                <textarea name="description" placeholder="Event Description" rows="4" required></textarea>
+                <label for="photoUpload" class="file-upload-label">
+                    Upload Event Poster
+                    <input type="file" name="photo" id="photoUpload" required>
+                </label>
+                <button type="submit" class="primary-btn">Add Event</button>
+            </form>
+        </div>
 
-    <button onclick="logout()">🚪 Logout</button>
-  </div>
+        <div id="eventsDisplaySection">
+            <div id="allEventsView" class="event-grid active">
+                </div>
+            <div id="myEventsView" class="event-grid">
+                </div>
+        </div>
+
+    </section>
+
+  </main>
 
   <script src="script.js"></script>
 </body>
